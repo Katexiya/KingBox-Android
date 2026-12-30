@@ -1,0 +1,27 @@
+# Build artifacts
+app/build/
+.gradle/
+build/
+*.apk
+*.aab
+
+# Local environment & signing keys
+local.properties
+*.jks
+*.keystore
+
+# Prebuilt native FFmpeg binaries (supplied locally before building)
+app/src/main/jniLibs/arm64-v8a/libffmpeg*.so
+app/src/main/jniLibs/x86_64/*.so
+
+# Rust & Android local caches
+rust/target/
+.android-local/
+.cxx/
+.cargo-local/
+
+# Local runtime data & temporary logs
+.local-data/
+*.log
+.DS_Store
+Thumbs.db

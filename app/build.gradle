@@ -1,0 +1,76 @@
+plugins {
+    id 'com.android.application'
+}
+
+def abis = ['arm64-v8a', 'x86_64']
+def rustDir = rootProject.file('rust')
+def jniOutput = rootProject.file('.android-local/rustJni')
+def rustLibs = tasks.register('rustLibs', Exec) {
+    group = 'build'
+    description = 'Compile the KingBox Rust engine for both Android packages'
+    workingDir rustDir
+    inputs.files(fileTree(rustDir) {
+        include 'src/**/*.rs', 'Cargo.toml', 'Cargo.lock'
+    })
+    outputs.files(abis.collect { new File(jniOutput, "$it/libkingbox.so") })
+    environment 'CARGO_TARGET_DIR', System.getenv('CARGO_TARGET_DIR') ?: rootProject.file('.android-local/rust-target').absolutePath
+    environment 'CARGO_BUILD_JOBS', System.getenv('CARGO_BUILD_JOBS') ?: '5'
+    commandLine 'cargo', 'ndk', '-t', abis[0], '-t', abis[1], '-P', '24', '-o', jniOutput.absolutePath, 'build', '--release', '--locked'
+    doFirst {
+        ['arm64-v8a/libffmpeg.so', 'x86_64/libffmpeg_x86_64.so'].each { f ->
+            def binary = file("src/main/jniLibs/$f")
+            if (!binary.isFile() || binary.length() == 0) {
+                throw new GradleException("Missing Android media engine: $binary")
+            }
+        }
+    }
+}
+android {
+    namespace 'com.kingbox.app'
+    compileSdk 34
+    defaultConfig {
+        applicationId 'com.kingbox.app'
+        minSdk 24
+        targetSdk 34
+        versionCode 24
+        versionName '2.4.17'
+        testInstrumentationRunner 'com.kingbox.app.DeviceChecks'
+    }
+    signingConfigs {
+        debug {
+            def existing = System.getenv('KINGBOX_DEBUG_KEY')
+            if (existing != null && !existing.isEmpty()) {
+                storeFile file(existing)
+            }
+        }
+    }
+    buildTypes {
+        release { minifyEnabled false }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    splits {
+        abi {
+            enable true
+            reset()
+            include(*abis)
+            universalApk false
+        }
+    }
+    sourceSets {
+        main.jniLibs.srcDirs = ['src/main/jniLibs', jniOutput]
+    }
+    packagingOptions {
+        jniLibs {
+            useLegacyPackaging = true
+            keepDebugSymbols += ['**/libffmpeg*.so', '**/libkingbox.so']
+        }
+    }
+}
+tasks.named('preBuild').configure { dependsOn rustLibs }
+dependencies {
+    implementation 'androidx.core:core:1.9.0'
+    implementation 'androidx.webkit:webkit:1.9.0'
+}

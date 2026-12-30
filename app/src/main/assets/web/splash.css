@@ -1,0 +1,9 @@
+/* While the opaque native artwork is being displayed, let the WebView's
+   existing first paint populate its raster cache for just the three resident
+   tab surfaces. This is the static shell, before user data arrives. All input
+   is inert. The connection removes these styles even on a cached page. */
+:root:not(.connected):not(.mounted) .scene,
+:root:not(.connected):not(.mounted) .page:not(.secondary){
+  visibility:visible;opacity:1;pointer-events:none;transition:none
+}
+:root:not(.mounted) body{pointer-events:none}

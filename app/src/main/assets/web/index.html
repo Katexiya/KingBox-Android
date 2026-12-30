@@ -1,0 +1,606 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>KingBox</title>
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data:; font-src 'self'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<link rel="preload" href="fonts/KingBoxSans-VF.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="splash.css">
+<link rel="stylesheet" href="layers.css">
+<link rel="stylesheet" href="library.css">
+</head>
+<body data-screen="download" inert>
+<svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+  <symbol id="i-brand" viewBox="0 0 24 24"><g fill="currentColor" stroke="none"><path d="M2 7.2a3.3 3.3 0 0 1 1.6-2.9l6.7-3.2a4.2 4.2 0 0 1 3.4 0l7.1 3.5L12 9 2.7 4.7z"/><path d="M1.5 6.4 11 11v11.8l-7.4-3.7a3.8 3.8 0 0 1-2.1-3.4z"/><path fill-rule="evenodd" d="M13 11 22.5 6.4v9.5a3.8 3.8 0 0 1-2.1 3.4L13 22.8zm2.7 1.5V18l4.1-4.7z"/></g></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.6 14.5A9 9 0 0 1 9.5 3.4a9 9 0 1 0 11.1 11.1Z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><path d="m9.5 3 .4-1h4.2l.7 2.5 2.3 1.3 2.4-.6 2.1 3.6-1.7 1.8v2.8l1.7 1.8-2.1 3.6-2.4-.6-2.3 1.3-.7 2.5H9.9l-.7-2.5-2.3-1.3-2.4.6-2.1-3.6 1.7-1.8v-2.8L2.4 8.8l2.1-3.6 2.4.6 2.3-1.3Z"/><circle cx="12" cy="12" r="3.5"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13.5a4.8 4.8 0 0 0 6.8 0l3.1-3.1a4.8 4.8 0 0 0-6.8-6.8l-1.8 1.8M14 10.5a4.8 4.8 0 0 0-6.8 0l-3.1 3.1a4.8 4.8 0 1 0 6.8 6.8l1.8-1.8"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12m0-12L6 18"/></symbol>
+  <symbol id="i-video" viewBox="0 0 24 24"><rect x="2.2" y="4.3" width="19.6" height="15.4" rx="4.4"/><path d="M10 8.8v6.4l5.3-3.2z" fill="currentColor" stroke-width="1.1"/></symbol>
+  <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 17V5.5l12-2.3v11.3M9 9.3 21 7"/><ellipse cx="5.8" cy="17.5" rx="3.2" ry="2.8"/><ellipse cx="17.8" cy="15.1" rx="3.2" ry="2.8"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 2.8v12m-5-5 5 5 5-5M3.2 14.5v3a3 3 0 0 0 3 3h11.6a3 3 0 0 0 3-3v-3"/></symbol>
+  <symbol id="i-history" viewBox="0 0 24 24"><path d="M3 4v5h5M3.5 8.5A9 9 0 1 1 3.6 16M12 7.5V12l3 2"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M5 20h14a2.5 2.5 0 0 0 2.5-2.5v-9A2.5 2.5 0 0 0 19 6h-7l-2.3-2H5a2.5 2.5 0 0 0-2.5 2.5v11A2.5 2.5 0 0 0 5 20ZM3 9.5h18"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.6" cy="10.6" r="7.5"/><path d="m16.2 16.2 4.9 4.9"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M5 6l1.1 13a2.1 2.1 0 0 0 2.1 2h7.6a2.1 2.1 0 0 0 2.1-2L19 6M10 10v7m4-7v7"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.6C8.7 18.4 2.5 14 2.5 8.8a5.3 5.3 0 0 1 9.5-3.1 5.3 5.3 0 0 1 9.5 3.1c0 5.2-6.2 9.6-9.5 11.8Z"/></symbol>
+  <symbol id="i-speed" viewBox="0 0 24 24"><path d="M5.4 18a9 9 0 1 1 13.2 0M12 4v2M5.8 7l1.6 1.6M3 13h2M19 13h2M13.4 12l3.2-4.2"/><circle cx="12" cy="14" r="2"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="13.4" r="8"/><path d="M10 2h4m-2 8v3.5l2.2 1.5M18 7l1.5-1.5"/></symbol>
+  <symbol id="i-person" viewBox="0 0 24 24"><circle cx="12" cy="7.5" r="4"/><path d="M4 21a8 7 0 0 1 16 0"/></symbol>
+  <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 2.5a9.5 9.5 0 1 0 0 19c2.3 0 2.2-2.2 1.5-3.6-1.1-2 .3-3.5 2.4-3.5h2A3.6 3.6 0 0 0 21.5 11c0-4.7-4.3-8.5-9.5-8.5ZM7.4 8.5h.1M12 6.6h.1M16.6 8.6h.1M6.5 13h.1"/></symbol>
+  <symbol id="i-pulse" viewBox="0 0 24 24"><path d="M2 12h5l3-8 4 16 3-8h5"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h9m4-3 4 3-4 3z"/></symbol>
+  <symbol id="i-external" viewBox="0 0 24 24"><path d="M20 11v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h8m2-1h6v6m0-6L10 14"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 2.5 22 8l-10 5.5L2 8Zm-9.6 10 9.6 5.2 9.6-5.2M2.4 17l9.6 5 9.6-5"/></symbol>
+  <symbol id="i-reload" viewBox="0 0 24 24"><path d="M20 5v5h-5M4 19v-5h5M4 9a8.4 8.4 0 0 1 15.6-.8M20 15a8.4 8.4 0 0 1-15.6.8"/></symbol>
+  <symbol id="i-order" viewBox="0 0 24 24"><path d="M3 6h13M3 12h16m-3-3 3 3-3 3M3 18h10"/></symbol>
+  <symbol id="i-single" viewBox="0 0 24 24"><path d="M4 11V8a2 2 0 0 1 2-2h14l-3-3m3 3-3 3M20 13v3a2 2 0 0 1-2 2H4l3-3m-3 3 3 3m4-10 1.5-1v4"/></symbol>
+  <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M3 6h2c5 0 8 12 13 12h3l-3-3m3 3-3 3M3 18h2c2 0 3.8-1.8 5-3.6M14 9c1.1-1.5 2.3-3 4-3h3l-3-3m3 3-3 3"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 4.9a1.6 1.6 0 0 1 2.4-1.4l12 7.1a1.6 1.6 0 0 1 0 2.8l-12 7.1A1.6 1.6 0 0 1 6 19.1z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4" /></symbol>
+  <symbol id="i-prev" viewBox="0 0 24 24"><path d="M5 5v14" stroke-width="3"/><path fill="currentColor" d="M19 5 8 12l11 7Z"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="M19 5v14" stroke-width="3"/><path fill="currentColor" d="m5 5 11 7-11 7Z"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9 9a3 3 0 1 1 4.2 2.7c-.8.4-1.2.9-1.2 1.8m0 3.1v.1"/></symbol>
+  <symbol id="i-tray" viewBox="0 0 24 24"><path d="M3 13 6 5h12l3 8v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zm0 0h5l1.5 3h5l1.5-3h5"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><path d="m8 7 4-4 4 4M12 3v12M7 10H6a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2h-1"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="m14 6 4 4M4 20l4.7-1L21 6.7a1.8 1.8 0 0 0 0-2.5L19.8 3a1.8 1.8 0 0 0-2.5 0L5 15.3Zm9 0h8"/></symbol>
+  <symbol id="i-bili" viewBox="0 0 24 24"><g stroke-width="2.6"><rect x="2.4" y="6.5" width="19.2" height="14.1" rx="3.8"/><path d="m7 2.6 3.2 3.2m6.8-3.2-3.2 3.2M8 12v3m8-3v3"/></g></symbol>
+  <symbol id="i-douyin" viewBox="0 0 24 24"><path d="M15.4 2H12v13.6a3 3 0 1 1-3.1-3V9.1a6.5 6.5 0 1 0 6.6 6.6v-7A8.8 8.8 0 0 0 21 10V6.6A5.5 5.5 0 0 1 15.4 2Z" fill="currentColor" stroke="none"/></symbol>
+</svg>
+
+<div class="sky" aria-hidden="true">
+  <div class="scene video"></div><div class="scene music"></div>
+  <div class="scene history"></div>
+</div>
+<header id="topbar">
+  <div class="brand"><svg class="ico" aria-hidden="true"><use href="#i-brand"/></svg>KingBox</div>
+  <button class="round glass" id="nightBtn" aria-label="切换到深色模式" data-action="toggleNight"><svg class="ico" aria-hidden="true"><use href="#i-moon"/></svg><svg class="ico" aria-hidden="true"><use href="#i-sun"/></svg></button>
+  <button class="round glass" id="gearBtn" aria-label="设置" data-action="go" data-arg="settings"><svg class="ico" aria-hidden="true"><use href="#i-gear"/></svg></button>
+</header>
+
+<main id="pages">
+  <section class="page on" data-page="download">
+    <div class="hero">
+      <h1>视频解析</h1>
+      <p>支持 B 站和抖音</p>
+    </div>
+    <div class="glass composer">
+      <div class="entry">
+          <svg class="ico" aria-hidden="true"><use href="#i-link"/></svg>
+          <input id="videoInput" aria-describedby="videoNote" data-input="videoChanged" data-enter="parseVideo" enterkeyhint="go" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="16384" placeholder="链接、文案或 BV 号" aria-label="链接、文案或 BV 号">
+          <button class="clear" data-action="videoClear" aria-label="清空输入"><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg></button>
+          <button class="paste" data-action="paste">粘贴</button>
+        </div>
+      <div id="videoNote" role="status" class="form-error"></div>
+      <button class="btn primary" data-action="parseVideo" data-fields="videoInput" aria-label="解析链接">解析</button>
+      <button class="preview" id="videoPreview" style="display:none" data-action="reopenVideo">
+        <img id="videoCover" class="pv-cover" alt="">
+        <span class="main"><strong id="videoTitle"></strong><small id="videoMeta"></small></span>
+        <svg class="ico" aria-hidden="true"><use href="#i-right"/></svg>
+      </button>
+    </div>
+    <div class="section-head"><h2>我的平台</h2>
+      <button data-action="go" data-arg="settings-account">账号管理 <svg class="ico" aria-hidden="true"><use href="#i-right"/></svg></button>
+    </div>
+    <div class="platforms">
+      <div class="platform-tabs glass" id="platformTabs" role="group" aria-label="切换平台">
+        <button class="platform-tab" id="biliPlatform" data-action="videoPlatform" data-arg="bili" data-plat="bili" aria-controls="biliListCard" aria-pressed="false">
+          <span class="provider bili"><svg class="ico" aria-hidden="true"><use href="#i-bili"/></svg></span>
+          <span><strong>哔哩哔哩</strong><small id="biliPlatformAction">扫码登录</small></span>
+        </button>
+        <button class="platform-tab" id="dyPlatform" data-action="videoPlatform" data-arg="douyin" data-plat="douyin" aria-controls="dyAcctListCard" aria-pressed="false">
+          <span class="provider douyin"><svg class="ico" aria-hidden="true"><use href="#i-douyin"/></svg></span>
+          <span><strong>抖音</strong><small id="dyPlatformAction">未登录</small></span>
+        </button>
+      </div>
+      <div class="platform-panel" id="biliListCard" role="region" aria-labelledby="biliPlatform" aria-hidden="true">
+        <div class="tabs" id="biliTabs">
+          <button class="tab on" data-kind="history" data-action="biliKind" data-arg="history" aria-pressed="true">观看历史</button>
+          <button class="tab" data-kind="folders" data-action="biliKind" data-arg="folders" aria-pressed="false">收藏夹</button>
+          <button class="tab" data-kind="toview" data-action="biliKind" data-arg="toview" aria-pressed="false">稍后再看</button>
+        </div>
+        <div class="folder-back" id="biliSub" style="display:none">
+          <button data-action="biliBackFolders"><svg class="ico" aria-hidden="true"><use href="#i-back"/></svg>收藏夹</button>
+          <span id="biliFolderName"></span>
+        </div>
+        <div class="grid" id="biliList"></div>
+      </div>
+      <div class="platform-panel" id="dyAcctListCard" role="region" aria-labelledby="dyPlatform" aria-hidden="true">
+        <div class="glass dy-guest" id="dyGuest">
+          <strong>使用本机抖音</strong>
+          <p>在抖音里找到作品，点「分享」发给 KingBox，或复制链接回来解析。</p>
+          <button class="btn primary" data-action="dyOpenApp">打开抖音<svg class="ico" aria-hidden="true"><use href="#i-external"/></svg></button>
+          <div class="dy-sync">
+            <span>在这里查看喜欢和收藏</span>
+            <button data-action="dyLoginLocal">网页登录<svg class="ico" aria-hidden="true"><use href="#i-right"/></svg></button>
+          </div>
+        </div>
+        <div id="dyFeed" style="display:none">
+          <div class="tabs" id="dyAcctTabs">
+            <button class="tab on" data-kind="history" data-action="dyKind" data-arg="history" aria-pressed="true">历史</button>
+            <button class="tab" data-kind="likes" data-action="dyKind" data-arg="likes" aria-pressed="false">喜欢</button>
+            <button class="tab" data-kind="collections" data-action="dyKind" data-arg="collections" aria-pressed="false">收藏夹</button>
+            <button class="tab" data-kind="posts" data-action="dyKind" data-arg="posts" aria-pressed="false">作品</button>
+          </div>
+          <div class="folder-back" id="dyAcctSub" style="display:none">
+            <button data-action="dyBackFolders"><svg class="ico" aria-hidden="true"><use href="#i-back"/></svg>收藏夹</button>
+            <span id="dyAcctFolderName"></span>
+          </div>
+          <div class="grid" id="dyAcctList"></div>
+          <button class="btn ghost" id="dyMoreBtn" style="display:none" data-action="dyLoadMore">加载更多</button>
+          <div id="dyAcctHint" class="muted"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="page" data-page="history">
+    <div class="hero">
+      <h1>下载历史</h1>
+      <button class="path-shortcut" data-action="go" data-arg="settings-save"><svg class="ico" aria-hidden="true"><use href="#i-folder"/></svg>保存位置<svg class="ico" aria-hidden="true"><use href="#i-right"/></svg></button>
+    </div>
+    <div id="historyOverview" class="glass filters" role="group" aria-label="搜索和筛选下载记录">
+      <div class="entry">
+        <svg class="ico" aria-hidden="true"><use href="#i-search"/></svg>
+        <input id="histQuery" type="text" data-input="historySearch" enterkeyhint="search" data-enter="historySearch" placeholder="搜索下载记录" aria-label="搜索下载记录" autocomplete="off" maxlength="100">
+        <button class="clear" data-action="historyClearSearch" aria-label="清空搜索"><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg></button>
+      </div>
+      <div class="tabs" id="taskTabs">
+          <button class="tab on" data-tf="all" data-action="filterTasks" data-arg="all" aria-pressed="true">全部</button>
+          <button class="tab" data-tf="wait" data-action="filterTasks" data-arg="wait" aria-pressed="false">等待</button>
+          <button class="tab" data-tf="run" data-action="filterTasks" data-arg="run" aria-pressed="false">进行中</button>
+          <button class="tab" data-tf="ok" data-action="filterTasks" data-arg="ok" aria-pressed="false">已完成</button>
+          <button class="tab" data-tf="issues" data-action="filterTasks" data-arg="issues" aria-pressed="false">异常</button>
+        </div>
+    </div>
+    <div class="records-body">
+      <div class="section-head" id="taskHeader">
+        <h2 id="histStats"></h2>
+        <button data-action="loadTasks" aria-label="刷新下载记录"><svg class="ico" aria-hidden="true"><use href="#i-reload"/></svg></button>
+        <button data-action="clearTasks" id="clearTasksBtn" style="display:none">清理已结束</button>
+        <button id="histEdit" data-action="historyEdit">管理</button>
+      </div>
+      <div class="list" id="taskList" data-keyed></div>
+      <div id="histList" class="list"></div>
+    </div>
+  </section>
+
+  <section class="page" data-page="music">
+    <div class="hero">
+      <h1>音乐搜索</h1>
+      <p>搜索歌曲或导入歌单</p>
+    </div>
+    <div class="glass composer">
+      <div class="entry">
+          <svg class="ico" aria-hidden="true"><use href="#i-search"/></svg>
+          <input id="musicKw" data-input="musicChanged" data-enter="doMusicAction" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="16384" placeholder="歌名、歌手或歌单" aria-label="歌名、歌手或歌单链接">
+          <button class="clear" data-action="musicKwClear" aria-label="清空输入"><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg></button>
+          <button class="paste" data-action="paste">粘贴</button>
+        </div>
+      <div class="chips" id="platChips" aria-label="结果来源"></div>
+      <button class="btn primary" data-action="doMusicAction" data-fields="musicKw">
+        <span id="musicActionLabel">搜索音乐</span>
+        <svg class="ico submit-search" aria-hidden="true"><use href="#i-search"/></svg>
+      </button>
+    </div>
+    <div id="musicHome">
+      <div class="section-head"><h2>我的音乐</h2></div>
+      <div class="music-home">
+        <button class="glass shortcut" data-action="favorites">
+          <span class="stack" aria-hidden="true"></span>
+          <span class="main"><strong>我的收藏</strong><small id="favCount"></small></span><svg class="ico chevron" aria-hidden="true"><use href="#i-right"/></svg>
+        </button>
+        <button class="glass shortcut" data-action="playHistory">
+          <span class="stack records" aria-hidden="true"></span>
+          <span class="main"><strong>播放历史</strong><small id="playHistCount"></small></span><svg class="ico chevron" aria-hidden="true"><use href="#i-right"/></svg>
+        </button>
+      </div>
+    </div>
+    <div id="musicListCard" style="display:none">
+      <div class="section-head">
+        <button class="result-back" aria-label="返回我的音乐" data-action="closeResults"><svg class="ico" aria-hidden="true"><use href="#i-back"/></svg></button>
+        <h2 id="musicTitle">搜索结果</h2><span id="musicCount"></span>
+        <label id="musicAllWrap" style="display:none"><input type="checkbox" id="musicAll" data-change="toggleAllMusic">全选</label>
+      </div>
+      <div id="musicTip" class="muted" role="status"></div>
+      <div id="musicList" data-keyed class="glass list"></div>
+      <div id="musicEmpty" class="glass list" style="display:none"></div>
+    </div>
+  </section>
+
+  <section class="page secondary" data-page="settings">
+    <header class="set-bar">
+      <button class="round glass" data-action="back" aria-label="返回"><svg class="ico" aria-hidden="true"><use href="#i-back"/></svg></button>
+      <h1>设置</h1>
+    </header>
+    <div class="profile">
+      <img src="brand-mark@2x.png" alt="">
+      <div><h2>KingBox</h2><span>Android · 2.4.17</span></div>
+    </div>
+    <div class="glass set-group">
+      <button class="set-row" data-action="go" data-arg="settings-account">
+        <svg class="ico" aria-hidden="true"><use href="#i-person"/></svg><span>平台账号</span><svg class="ico chevron" aria-hidden="true"><use href="#i-right"/></svg>
+      </button>
+      <button class="set-row" data-action="go" data-arg="settings-save">
+        <svg class="ico" aria-hidden="true"><use href="#i-folder"/></svg><span>保存位置</span><svg class="ico chevron" aria-hidden="true"><use href="#i-right"/></svg>
+      </button>
+      <button class="set-row" data-action="go" data-arg="settings-play">
+        <svg class="ico" aria-hidden="true"><use href="#i-music"/></svg><span>播放设置</span><svg class="ico chevron" aria-hidden="true"><use href="#i-right"/></svg>
+      </button>
+      <button class="set-row" data-action="go" data-arg="settings-ui">
+        <svg class="ico" aria-hidden="true"><use href="#i-palette"/></svg><span>外观</span><span class="tail" id="artName"></span><svg class="ico chevron" aria-hidden="true"><use href="#i-right"/></svg>
+      </button>
+      <button class="set-row" data-action="go" data-arg="settings-env">
+        <svg class="ico" aria-hidden="true"><use href="#i-pulse"/></svg><span>环境自检</span><span class="tail" id="envBadge"></span><svg class="ico chevron" aria-hidden="true"><use href="#i-right"/></svg>
+      </button>
+      <button class="set-row set-creator" data-action="openCreatorDouyin">
+        <svg class="ico" aria-hidden="true"><use href="#i-douyin"/></svg><span class="creator-text">抖音 · 逃学奶龙</span><svg class="ico chevron" aria-hidden="true"><use href="#i-right"/></svg>
+      </button>
+    </div>
+  </section>
+
+  <section class="page secondary" data-page="settings-ui">
+    <header class="set-bar">
+      <button class="round glass" data-action="back" aria-label="返回"><svg class="ico" aria-hidden="true"><use href="#i-back"/></svg></button>
+      <h1>外观</h1>
+    </header>
+    <div class="glass set-group">
+      <button id="uiNightRow" class="set-row" data-action="toggleNight">
+        <span>深色模式</span><span id="uiNightHint" class="tail"></span><span class="switch" aria-hidden="true"></span>
+      </button>
+    </div>
+    <div class="section-head"><h2>页面插画</h2></div>
+    <div id="uiArtList" role="group" aria-label="页面插画">
+      <button class="art-choice" data-action="setArt" data-arg="shore"><span aria-hidden="true"></span>山海</button>
+      <button class="art-choice" data-action="setArt" data-arg="press"><span aria-hidden="true"></span>印刷</button>
+      <button class="art-choice" data-action="setArt" data-arg="silk"><span aria-hidden="true"></span>流光</button>
+    </div>
+    <div class="section-head"><h2>主题色</h2></div>
+    <div class="glass set-group" id="uiStyleList"></div>
+  </section>
+
+  <section class="page secondary" data-page="settings-play">
+    <header class="set-bar">
+      <button class="round glass" data-action="back" aria-label="返回"><svg class="ico" aria-hidden="true"><use href="#i-back"/></svg></button>
+      <h1>播放设置</h1>
+    </header>
+    <div class="glass set-group">
+      <button id="uiCoexistRow" class="set-row" data-action="toggleCoexist">
+        <span>与其他应用同时播放</span><span id="uiCoexistHint" class="tail"></span><span class="switch" aria-hidden="true"></span>
+      </button>
+    </div>
+    <p class="set-note">关闭时，其他应用播放音频会使音乐暂停。开启后的效果取决于系统和其他应用。</p>
+  </section>
+
+  <section class="page secondary" data-page="settings-account">
+    <header class="set-bar">
+      <button class="round glass" data-action="back" aria-label="返回"><svg class="ico" aria-hidden="true"><use href="#i-back"/></svg></button>
+      <h1>平台账号</h1>
+    </header>
+    <div id="acctCard">
+      <section class="glass account" id="acctBili">
+        <div class="acct-head">
+          <span class="provider bili"><svg class="ico" aria-hidden="true"><use href="#i-bili"/></svg></span>
+          <h2>哔哩哔哩</h2><span class="tail" id="biliUser">未登录</span>
+        </div>
+        <button class="btn primary" id="biliLoginBtn" data-action="biliQrStart">扫码登录</button>
+        <button class="btn ghost" id="biliLogoutBtn" style="display:none" data-action="biliLogout">退出登录</button>
+        <div id="biliQrCard" style="display:none">
+          <img id="qrImg" alt="哔哩哔哩登录二维码">
+          <div id="qrStatus" class="muted" role="status"></div>
+          <button class="btn ghost" data-action="biliQrStart">刷新二维码</button>
+        </div>
+      </section>
+      <section class="glass account" id="acctDy">
+        <div class="acct-head">
+          <span class="provider douyin"><svg class="ico" aria-hidden="true"><use href="#i-douyin"/></svg></span><h2>抖音</h2>
+          <button class="help" id="dyHelpBtn" aria-label="抖音登录说明" aria-expanded="false" data-action="dyHelpToggle"><svg class="ico" aria-hidden="true"><use href="#i-help"/></svg></button>
+          <span class="tail" id="dyAcctUser">未登录</span>
+        </div>
+        <p id="dyHelpNote" class="muted" style="display:none">先登录本机抖音，再用同一手机号登录。如需身份验证，请按抖音提示操作。</p>
+        <div id="dyLoginCard">
+          <button class="btn primary" id="dyLoginBtn" data-action="dyLoginLocal">抖音网页登录</button>
+          <div class="share-entry">
+            <span>只解析公开作品？<small>分享给 KingBox 或复制链接</small></span>
+            <button class="btn ghost" data-action="dyOpenApp">打开抖音<svg class="ico" aria-hidden="true"><use href="#i-external"/></svg></button>
+          </div>
+          <p class="muted" id="dyLoginAppHint"></p>
+        </div>
+        <button class="btn ghost" id="dyLogoutBtn" style="display:none" data-action="dyLogout">退出登录</button>
+      </section>
+    </div>
+  </section>
+
+  <section class="page secondary" data-page="settings-env">
+    <header class="set-bar">
+      <button class="round glass" data-action="back" aria-label="返回"><svg class="ico" aria-hidden="true"><use href="#i-back"/></svg></button>
+      <h1>环境自检</h1>
+    </header>
+    <div class="glass account">
+      <div id="envList" class="list"></div>
+      <button id="envRefresh" class="btn primary" data-action="checkEnv"><svg class="ico" aria-hidden="true"><use href="#i-reload"/></svg>重新检测</button>
+    </div>
+  </section>
+
+  <section class="page secondary" data-page="settings-save">
+    <header class="set-bar">
+      <button class="round glass" data-action="back" aria-label="返回"><svg class="ico" aria-hidden="true"><use href="#i-back"/></svg></button>
+      <h1>保存位置</h1>
+    </header>
+    <div class="glass account">
+      <div class="acct-head"><svg class="ico" aria-hidden="true"><use href="#i-folder"/></svg><h2 id="savePathName"></h2></div>
+      <p class="kb-path" id="savePath"></p>
+      <button class="btn primary" data-action="pickSavePath">选择文件夹</button>
+      <button class="btn ghost" id="savePathClear" style="display:none" data-action="clearSavePath">恢复默认位置</button>
+    </div>
+    <p class="set-note" id="savePathNoteDef">更改位置后，已下载的文件仍留在原处。</p>
+    <p class="set-note" id="savePathNoteCustom" style="display:none">如果文件夹被移动或删除，请重新选择。更改位置不会移动已有文件。</p>
+  </section>
+</main>
+
+<aside class="dock" aria-label="快捷操作">
+  <button id="gbWrap" class="gbar glass" data-action="showDownloads">
+    <svg class="ico" aria-hidden="true"><use href="#i-download"/></svg><span id="gbarTxt"></span><span id="gbarPct"></span>
+    <i id="gbarFill"></i>
+  </button>
+  <div id="fabDl" class="bulk glass">
+    <button data-action="clearMusicSel">取消选择</button>
+    <button class="primary" data-action="openDlSheet"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>下载 <span id="fabN">0</span> 首</button>
+  </div>
+  <div id="histBulk" class="bulk glass">
+    <button id="histAllBtn" data-action="histSelectAll" data-arg="all">全选</button>
+    <button id="histNoneBtn" data-action="histSelectAll" data-arg="none">全不选</button>
+    <button id="histDelBtn" class="danger" disabled data-action="deleteHistSel">删除</button>
+  </div>
+  <nav class="tabbar" aria-label="主导航">
+    <button class="nav on" data-go="download" data-action="go" data-arg="download" aria-label="视频">
+      <svg class="ico" aria-hidden="true"><use href="#i-video"/></svg>
+    </button>
+    <button class="nav" data-go="history" data-action="go" data-arg="history" aria-label="下载历史">
+      <svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>
+    </button>
+    <button class="nav" data-go="music" data-action="go" data-arg="music" aria-label="音乐">
+      <svg class="ico" aria-hidden="true"><use href="#i-music"/></svg>
+    </button>
+  </nav>
+  <div id="mbar" class="mbar glass" data-swipe="stopPlayer" role="group" aria-label="正在播放，左右滑动可停止" aria-keyshortcuts="Delete">
+    <button class="mbar-main" data-action="showPlayer" aria-label="展开播放器">
+      <span class="mbar-art"><svg class="ico" aria-hidden="true"><use href="#i-music"/></svg><img id="mbarCover" alt=""></span>
+      <span class="main"><strong id="mbarTitle"></strong><small id="mbarArtist"></small></span>
+    </button>
+    <button data-action="prevTrack" aria-label="上一首"><svg class="ico" aria-hidden="true"><use href="#i-prev"/></svg></button>
+    <button class="solid" id="mbarToggle" data-action="togglePlay" aria-label="播放或暂停"><span data-state="play"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg></span><span data-state="pause"><svg class="ico" aria-hidden="true"><use href="#i-pause"/></svg></span></button>
+    <button data-action="nextTrack" aria-label="下一首"><svg class="ico" aria-hidden="true"><use href="#i-next"/></svg></button>
+    <button class="assist" data-action="stopPlayer">停止并关闭播放</button>
+    <i id="mbarFill"></i>
+  </div>
+</aside>
+
+<section id="player" class="player" role="dialog" aria-modal="true" aria-hidden="true" aria-label="音乐播放器">
+  <div class="p-sky"><img id="pBackdrop" alt=""></div>
+  <div class="stage">
+    <header class="p-top">
+      <button class="round glass" data-action="closePlayer" aria-label="收起播放器"><svg class="ico" aria-hidden="true"><use href="#i-down"/></svg></button>
+      <span id="pPlat"></span>
+      <button id="pShareBtn" data-action="openPlayerShare" aria-label="分享音频文件"><svg class="ico" aria-hidden="true"><use href="#i-share"/></svg><span id="pSharePct"></span></button>
+    </header>
+    <div class="deck" data-flip="prevTrack nextTrack">
+      <button class="sleeve left" id="pBefore" data-action="prevTrack" aria-label="上一首封面">
+        <img id="pBeforeImg" alt="">
+      </button>
+      <button class="sleeve right" id="pAfter" data-action="nextTrack" aria-label="下一首封面">
+        <img id="pAfterImg" alt="">
+      </button>
+      <div class="sleeve cover" id="pCover">
+        <span id="pCoverPh"><svg class="ico" aria-hidden="true"><use href="#i-music"/></svg></span>
+        <img id="pCoverImg" data-fallback="pCoverPh" alt="">
+      </div>
+    </div>
+    <div class="p-panel glass">
+      <h1 id="pName"></h1>
+      <div class="byline"><span id="pArtist"></span><span id="pAlbum"></span></div>
+      <div id="pStatus" role="status"></div>
+      <div id="pRecovery">
+        <button data-action="findVersions">换版本播放</button>
+        <button id="pRecoveryAction" data-action="openPlayerDl">选择音质下载</button>
+      </div>
+      <input type="range" id="pSeek" data-change="seek" aria-label="播放进度" min="0" max="1000" value="0" step="1">
+      <div class="p-time"><span id="pCur">0:00</span><span id="pDur">0:00</span></div>
+      <div class="p-acts">
+        <button id="pModeBtn" aria-label="顺序播放" data-action="cyclePlayMode">
+          <span id="pModeIco" data-mode="order"><span data-state="order"><svg class="ico" aria-hidden="true"><use href="#i-order"/></svg></span><span data-state="shuffle"><svg class="ico" aria-hidden="true"><use href="#i-shuffle"/></svg></span><span data-state="single"><svg class="ico" aria-hidden="true"><use href="#i-single"/></svg></span></span>
+        </button>
+        <button id="pPrevBtn" data-action="prevTrack" aria-label="上一首"><svg class="ico" aria-hidden="true"><use href="#i-prev"/></svg></button>
+        <button class="solid" id="pPlayBtn" aria-label="播放" data-action="togglePlay"><span id="pPlayIco"><span data-state="play"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg></span><span data-state="pause"><svg class="ico" aria-hidden="true"><use href="#i-pause"/></svg></span></span></button>
+        <button id="pNextBtn" data-action="nextTrack" aria-label="下一首"><svg class="ico" aria-hidden="true"><use href="#i-next"/></svg></button>
+        <button id="pDlBtn" data-action="openPlayerDl" aria-label="下载这首"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg></button>
+      </div>
+      <div class="p-tools">
+        <button data-action="sleepTimer"><svg class="ico" aria-hidden="true"><use href="#i-clock"/></svg><span>定时</span></button>
+        <button id="pRateBtn" data-action="playbackRate" aria-label="播放倍速"><svg class="ico" aria-hidden="true"><use href="#i-speed"/></svg><span id="pRateText">倍速</span></button>
+        <button data-action="toggleFav" id="pFavBtn"><svg class="ico" aria-hidden="true"><use href="#i-heart"/></svg><span>收藏</span></button>
+        <button data-action="findVersions"><svg class="ico" aria-hidden="true"><use href="#i-layers"/></svg><span>版本</span></button>
+        <button data-action="openPlayList"><svg class="ico" aria-hidden="true"><use href="#i-list"/></svg><span>列表</span></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div id="rateSheet" class="sheet" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="rateHeading">
+  <div class="sheet-box glass rate-sheet">
+    <div class="handle" data-dismiss="dismiss" aria-hidden="true"></div>
+    <div class="audio-heading">
+      <div><h2 id="rateHeading">播放倍速</h2></div>
+      <button class="audio-cancel" data-action="dismiss" aria-label="取消"><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg></button>
+    </div>
+    <div class="rate-options" id="rateList" role="group" aria-label="选择倍速"></div>
+  </div>
+</div>
+<template id="audioQualityRows">
+  <button type="button" class="audio-choice" data-quality="128" aria-pressed="false">
+    <svg class="level" viewBox="0 0 32 26" aria-hidden="true" stroke-width="2.4"><path d="M7.25 10v6M10.75 7v12M14.25 9v8M17.75 5v16M21.25 7v12M24.75 10.5v5"/></svg>
+    <b>标准</b><small>128 kbps</small>
+    <span class="radio-mark"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span>
+  </button>
+  <button type="button" class="audio-choice" data-quality="320" aria-pressed="false">
+    <svg class="level" viewBox="0 0 32 26" aria-hidden="true" stroke-width="2.4"><path d="M5.5 10v6M9 7.5v11M12.5 4.5v17M16 8.5v9M19.5 3v20M23 6.5v13M26.5 10v6"/></svg>
+    <b>高品质</b><small>320 kbps</small>
+    <span class="radio-mark"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span>
+  </button>
+  <button type="button" class="audio-choice" data-quality="lossless" aria-pressed="false">
+    <svg class="level" viewBox="0 0 32 26" aria-hidden="true" stroke-width="2.4"><path d="M2 10.5v5M5.5 8v10M9 4v18M12.5 7.5v11M16 1.5v23M19.5 5.5v15M23 9v8M26.5 6.5v13M30 10v6"/></svg>
+    <b>无损</b><small>FLAC</small>
+    <span class="radio-mark"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span>
+  </button>
+  <button type="button" class="audio-choice" data-quality="hires" aria-pressed="false">
+    <svg class="level" viewBox="0 0 32 26" aria-hidden="true" stroke-width="1.8"><path d="M2 11v4M4.800000000000001 9v8M7.600000000000001 6v14M10.4 3.5v19M13.2 8v10M16 2v22M18.8 5.5v15M21.6 8v10M24.4 5v16M27.2 9.5v7M30 11v4"/></svg>
+    <b>高解析</b><small>Hi-Res</small>
+    <span class="radio-mark"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span>
+  </button>
+</template>
+<div id="pDlSheet" class="sheet" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="pDlSheetHeading" aria-describedby="pDlNote">
+  <div class="sheet-box glass audio-sheet">
+    <div class="handle" data-dismiss="dismiss" aria-hidden="true"></div>
+    <div class="audio-heading">
+      <span class="audio-thumb"><svg class="ico" aria-hidden="true"><use href="#i-music"/></svg><img alt="" id="pDlArt"></span>
+      <div><h2 id="pDlSheetHeading">下载歌曲</h2><p id="pDlNote"></p></div>
+      <button class="audio-cancel" data-action="closePlayerDl" aria-label="取消"><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg></button>
+    </div>
+    <div class="audio-options" role="group" aria-label="选择音质" id="pDlQuality"></div>
+    <p class="share-hint">点选音质后下载文件，并打开系统分享</p>
+    <button id="pDlConfirm" class="btn primary" data-action="downloadOne" data-fields="pDlQuality"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>下载歌曲</button>
+  </div>
+</div>
+<div id="plSheet" class="sheet" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="plSheetHeading" aria-describedby="plNote">
+  <div class="sheet-box glass">
+    <div class="handle" data-dismiss="dismiss" aria-hidden="true"></div>
+    <h2 id="plSheetHeading">播放列表</h2>
+    <p class="sheet-note" id="plNote"></p><div id="plList" class="sheet-list"></div>
+    <button class="btn ghost" data-action="closePlayList">关闭</button>
+  </div>
+</div>
+<div id="favSheet" class="sheet" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="favSheetHeading" aria-describedby="favHint">
+  <div class="sheet-box glass">
+    <div class="handle" data-dismiss="dismiss" aria-hidden="true"></div>
+    <h2 id="favSheetHeading">我的收藏</h2>
+    <p class="sheet-note" id="favHint"></p><div id="favList" class="sheet-list"></div>
+    <button class="btn ghost" data-action="dismiss">关闭</button>
+  </div>
+</div>
+<div id="playHistSheet" class="sheet" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="playHistHeading" aria-describedby="playHistHint">
+  <div class="sheet-box glass">
+    <div class="handle" data-dismiss="dismiss" aria-hidden="true"></div>
+    <h2 id="playHistHeading">播放历史</h2>
+    <p class="sheet-note" id="playHistHint"></p><div id="playHistList" class="sheet-list"></div>
+    <button id="playHistClear" class="btn ghost" data-action="clearPlayHistory" style="display:none">清空播放历史</button>
+    <button class="btn ghost" data-action="dismiss">关闭</button>
+  </div>
+</div>
+<div id="verSheet" class="sheet" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="verSheetHeading" aria-describedby="verNote">
+  <div class="sheet-box glass">
+    <div class="handle" data-dismiss="dismiss" aria-hidden="true"></div>
+    <h2 id="verSheetHeading">选择下载版本</h2>
+    <p class="sheet-note" id="verNote">同名歌曲可能来自不同歌手，确认版本后点选下载。</p><div class="sheet-list" id="verList"></div>
+    <button class="btn ghost" data-action="closeVersions">取消</button>
+  </div>
+</div>
+<div id="biliSheet" class="sheet" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="biliSheetHeading" aria-describedby="bsHint">
+  <div class="sheet-box glass">
+    <div class="handle" data-dismiss="dismiss" aria-hidden="true"></div>
+    <h2 id="biliSheetHeading">下载选项</h2>
+    <div class="preview" id="bsPreview">
+      <img id="bsCover" class="pv-cover" alt="">
+      <div class="main"><strong id="bsName"></strong><small id="bsMeta"></small></div>
+    </div>
+    <div class="tabs save-mode" id="bsMode" role="group" aria-label="下载内容">
+      <button class="tab on" data-action="videoOutput" data-arg="video" data-output="video" aria-pressed="true"><svg class="ico" aria-hidden="true"><use href="#i-video"/></svg>视频</button>
+      <button class="tab" data-action="videoOutput" data-arg="audio" data-output="audio" aria-pressed="false"><svg class="ico" aria-hidden="true"><use href="#i-music"/></svg>仅音频</button>
+    </div>
+    <label class="select-line" id="bsPageRow" style="display:none">分集<select id="bsPage" data-change="changePage"></select><svg class="ico" aria-hidden="true"><use href="#i-down"/></svg></label>
+    <label class="select-line" id="bsQualityRow">画质<select id="bsQuality"></select><svg class="ico" aria-hidden="true"><use href="#i-down"/></svg></label>
+    <div class="select-line audio-fmt" id="bsFormat" style="display:none">音频格式<strong>M4A</strong></div>
+    <p id="bsHint" class="sheet-note" aria-live="polite"></p>
+    <button class="btn primary" data-action="biliConfirmDownload" data-fields="bsPage bsQuality"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg><span id="bsAction">下载视频</span></button>
+    <button class="btn ghost" data-action="closeBiliSheet">取消</button>
+  </div>
+</div>
+<div id="dySheet" class="sheet" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="dySheetHeading" aria-describedby="dsHint">
+  <div class="sheet-box glass">
+    <div class="handle" data-dismiss="dismiss" aria-hidden="true"></div>
+    <h2 id="dySheetHeading">下载选项</h2>
+    <div class="preview" id="dsPreview">
+      <img id="dsCover" class="pv-cover" alt="">
+      <div class="main"><strong id="dsName"></strong><small id="dsMeta"></small></div>
+    </div>
+
+    <div class="tabs save-mode" id="dsMode" role="group" aria-label="下载内容">
+      <button class="tab on" data-action="videoOutput" data-arg="video" data-output="video" aria-pressed="true"><svg class="ico" aria-hidden="true"><use href="#i-video"/></svg>视频</button>
+      <button class="tab" data-action="videoOutput" data-arg="audio" data-output="audio" aria-pressed="false"><svg class="ico" aria-hidden="true"><use href="#i-music"/></svg>仅音频</button>
+    </div>
+    <label class="select-line" id="dsQualityRow">画质<select id="dsQuality"></select><svg class="ico" aria-hidden="true"><use href="#i-down"/></svg></label>
+    <div class="select-line audio-fmt" id="dsFormat" style="display:none">音频格式<strong>M4A</strong></div>
+    <p id="dsHint" class="sheet-note" aria-live="polite"></p>
+    <div id="dsGuest" style="display:none">
+      <button class="btn primary" data-action="dyOriginal"><svg class="ico" aria-hidden="true"><use href="#i-external"/></svg>打开抖音原作</button>
+      <button class="btn ghost" data-action="dyLoginLocal">登录后重新解析</button>
+    </div>
+    <button class="btn primary" id="dsDownload" data-action="dyConfirmDownload" data-fields="dsQuality"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg><span id="dsAction">下载视频</span></button>
+    <button class="btn ghost" data-action="closeDySheet">取消</button>
+  </div>
+</div>
+<div id="dlSheet" class="sheet" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="dlSheetHeading" aria-describedby="dlNote">
+  <div class="sheet-box glass audio-sheet">
+    <div class="handle" data-dismiss="dismiss" aria-hidden="true"></div>
+    <div class="audio-heading">
+      <span class="audio-thumb"><svg class="ico" aria-hidden="true"><use href="#i-list"/></svg></span>
+      <div><h2 id="dlSheetHeading">批量下载</h2><p id="dlNote"></p></div>
+      <button class="audio-cancel" data-action="closeDlSheet" aria-label="取消"><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg></button>
+    </div>
+    <div class="audio-options" role="group" aria-label="选择音质" id="dlQuality"></div>
+    <button class="btn primary" data-action="confirmBatchDownload" data-fields="dlQuality"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>开始下载</button>
+  </div>
+</div>
+<div id="cfmSheet" class="sheet center" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="cfmSheetHeading" aria-describedby="cfmNote">
+  <div class="sheet-box glass">
+    <div class="handle" data-dismiss="dismiss" aria-hidden="true"></div>
+    <h2 id="cfmSheetHeading"><span id="cfmTitle"></span></h2>
+    <p class="sheet-note" id="cfmNote"></p>
+    <button class="btn danger" id="cfmYes" data-action="confirm">确认</button>
+    <button class="btn ghost" data-action="closeConfirm">取消</button>
+  </div>
+</div>
+<div id="askSheet" class="sheet" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="askSheetHeading" aria-describedby="askNote">
+  <div class="sheet-box glass">
+    <div class="handle" data-dismiss="dismiss" aria-hidden="true"></div>
+    <h2 id="askSheetHeading"><span id="askTitle"></span></h2>
+    <p class="sheet-note" id="askNote"></p><div id="askList" class="sheet-list"></div>
+    <button class="btn ghost" data-action="closeAsk">取消</button>
+  </div>
+</div>
+<div id="overlay" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="ovMsg">
+  <div class="busy glass" role="status">
+    <span class="spinner"></span><span id="ovMsg"></span><span id="ovPct"></span>
+    <button id="ovCancel" data-action="cancelBusy">取消</button>
+  </div>
+</div>
+<div id="notice" role="status" aria-live="polite" hidden></div>
+<template id="historyRow">
+  <button class="item history-row" data-action="historyTap">
+    <span class="type-icon"><svg class="ico" aria-hidden="true"><use href="#i-video"/></svg></span>
+    <span class="main"><strong></strong><small></small><span class="kb-detail"></span></span>
+    <svg class="ico" aria-hidden="true"><use href="#i-right"/></svg>
+  </button>
+</template>
+<template id="historyPick"><span class="pick"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span></template>
+<script src="app.js"></script>
+</body>
+</html>

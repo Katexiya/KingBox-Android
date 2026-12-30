@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="startup_failed">KingBox 启动失败\n\n%1$s\n\n原有数据已保留</string>
+</resources>
